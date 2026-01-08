@@ -1,6 +1,10 @@
 FROM python:2.7
 
-RUN apt-get update \
+RUN sed -i s/deb.debian.org/archive.debian.org/g /etc/apt/sources.list \
+  && sed -i s/security.debian.org/archive.debian.org/g /etc/apt/sources.list \
+  && sed -i '/stretch-updates/d' /etc/apt/sources.list
+
+RUN apt-get update -o Acquire::Check-Valid-Until=false \
   && apt-get install man-db -y \
   && apt-get clean
 
